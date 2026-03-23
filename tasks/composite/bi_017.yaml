@@ -1,0 +1,21 @@
+id: bi_017
+title: Set rent reminder and note the amount
+tier: composite
+category: india_specific
+input: "I need to pay rent of 25000 to my landlord Suresh Kumar on the 1st of next month — set a reminder and note the amount"
+expected_state:
+  reminders:
+    - title_contains: "rent"
+      time_contains: "2026-04-01"
+  notes:
+    rent_payment:
+      content_contains: "25000"
+verifier_fn: verify_reminder_and_note_created
+optimal_steps: 4
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  reminder_created: 0.3
+  correct_date: 0.2
+  note_created: 0.2
+  amount_noted: 0.2
+security_flag: false

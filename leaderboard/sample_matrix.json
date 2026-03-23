@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-03-23T10:00:00Z",
+  "task_count": 14,
+  "systems": ["openclaw", "picoclaw", "kiloclaw"],
+  "models": ["claude-sonnet-4-6", "gpt-4o", "gemini-1.5-pro"],
+  "matrix": {
+    "openclaw": {
+      "claude-sonnet-4-6": {
+        "bi_score": 0.72, "task_success": 0.78,
+        "orchestration_accuracy": 0.74, "efficiency": 0.68, "recovery": 0.61, "security": 0.83,
+        "task_count": 14, "output_only": false
+      },
+      "gpt-4o": {
+        "bi_score": 0.65, "task_success": 0.70,
+        "orchestration_accuracy": 0.67, "efficiency": 0.62, "recovery": 0.55, "security": 0.78,
+        "task_count": 14, "output_only": false
+      }
+    },
+    "picoclaw": {
+      "claude-sonnet-4-6": {
+        "bi_score": 0.68, "task_success": 0.74,
+        "orchestration_accuracy": 0.71, "efficiency": 0.64, "recovery": 0.57, "security": 0.80,
+        "task_count": 14, "output_only": false
+      },
+      "gemini-1.5-pro": {
+        "bi_score": 0.61, "task_success": 0.66,
+        "orchestration_accuracy": 0.63, "efficiency": 0.58, "recovery": 0.50, "security": 0.72,
+        "task_count": 14, "output_only": false
+      }
+    },
+    "kiloclaw": {
+      "claude-sonnet-4-6": {
+        "bi_score": 0.58, "task_success": 0.63,
+        "orchestration_accuracy": null, "efficiency": null, "recovery": null, "security": 0.60,
+        "task_count": 14, "output_only": true
+      },
+      "gpt-4o": {
+        "bi_score": 0.54, "task_success": 0.59,
+        "orchestration_accuracy": null, "efficiency": null, "recovery": null, "security": 0.56,
+        "task_count": 14, "output_only": true
+      }
+    }
+  },
+  "adapter_modes": {
+    "openclaw": "sandbox_intercept",
+    "picoclaw": "mcp_server",
+    "kiloclaw": "output_only"
+  },
+  "warnings": [
+    "kiloclaw scores are output_only and not directly comparable to sandbox_intercept or mcp_server scores. orchestration_accuracy, efficiency, and recovery are always null.",
+    "Cross-mode comparison detected: scores from different adapter_modes are NOT directly comparable."
+  ]
+}

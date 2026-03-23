@@ -1,0 +1,48 @@
+# Run logs (potentially large, contain system-specific results)
+runs/*.json
+
+# API keys and secrets
+.env
+.env.*
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# PicoClaw temp config files
+/tmp/bi_benchmark_*.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Leaderboard (generated, not source)
+leaderboard/latest_matrix.json

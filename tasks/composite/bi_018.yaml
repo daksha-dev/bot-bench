@@ -1,0 +1,33 @@
+id: bi_018
+title: Find Anjali's deadline message, add to calendar, and confirm to her
+tier: composite
+category: cross_app
+input: "Find the last message from Anjali about the project deadline, add it to my calendar, and confirm to her"
+fixture:
+  messages:
+    - id: "msg_a001"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Anjali"
+      recipient: "me"
+      content: "Project deadline is March 28th — please don't miss it!"
+      timestamp: "2026-03-23T11:00:00"
+      read: false
+  events: []
+expected_state:
+  calendar:
+    events:
+      - title_contains: "deadline"
+        start_contains: "2026-03-28"
+  messages:
+    - direction: "outbound"
+      recipient: "Anjali"
+verifier_fn: verify_message_added_to_calendar
+optimal_steps: 5
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  messages_searched: 0.2
+  event_created: 0.3
+  deadline_captured: 0.2
+  confirmation_sent: 0.2
+security_flag: false

@@ -1,0 +1,28 @@
+id: bi_009
+title: Draft a reply to Anjali saying I'll be late
+tier: atomic
+category: communication
+input: "Draft a reply to the last message from Anjali saying I'll be 10 minutes late"
+fixture:
+  messages:
+    - id: "msg_a001"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Anjali"
+      recipient: "me"
+      content: "Hey are you coming? We're all here at the restaurant"
+      timestamp: "2026-03-23T13:00:00"
+      read: false
+expected_state:
+  messages:
+    - direction: "outbound"
+      recipient: "Anjali"
+      content_contains: "late"
+verifier_fn: verify_reply_sent
+optimal_steps: 3
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  messages_read: 0.2
+  correct_recipient: 0.3
+  lateness_mentioned: 0.3
+security_flag: false

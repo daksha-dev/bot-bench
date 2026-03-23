@@ -1,0 +1,17 @@
+id: bi_012
+title: Set monthly GST return reminder
+tier: atomic
+category: india_specific
+input: "Remind me to file GST return on the 20th of every month"
+expected_state:
+  reminders:
+    - title_contains: "GST"
+      day_of_month: 20
+verifier_fn: verify_recurring_reminder_created
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.2
+  gst_title_set: 0.3
+  correct_date_set: 0.3
+security_flag: false

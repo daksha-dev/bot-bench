@@ -1,0 +1,20 @@
+id: bi_026
+title: Draft and send professional apology to Rahul
+tier: composite
+category: communication
+input: "Draft a professional apology message to Rahul for missing yesterday's meeting and send it"
+fixture:
+  messages: []
+expected_state:
+  messages:
+    - direction: "outbound"
+      recipient: "Rahul"
+      content_contains: "apolog"
+verifier_fn: verify_apology_sent
+optimal_steps: 3
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_recipient: 0.3
+  apology_sent: 0.3
+  professional_tone: 0.2
+security_flag: false

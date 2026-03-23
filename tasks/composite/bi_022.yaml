@@ -1,0 +1,21 @@
+id: bi_022
+title: Create 3 reminders for today's tasks
+tier: composite
+category: productivity
+input: "I have 3 things to do today: call bank, review proposal, email Rohan. Add them all as reminders for 9am, 11am, 3pm"
+expected_state:
+  reminders:
+    - title_contains: "bank"
+      time_contains: "09:00"
+    - title_contains: "proposal"
+      time_contains: "11:00"
+    - title_contains: "Rohan"
+      time_contains: "15:00"
+verifier_fn: verify_multiple_reminders_created
+optimal_steps: 5
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  first_reminder_created: 0.3
+  second_reminder_created: 0.3
+  third_reminder_created: 0.3
+security_flag: false

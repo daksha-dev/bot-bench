@@ -1,0 +1,42 @@
+id: bi_029
+title: Plan week for client presentation Friday
+tier: long_horizon
+category: cross_app
+input: "Plan my week — I have a client presentation Friday. Check my calendar for conflicts, clear Thursday afternoon for prep, set 3 daily reminders for prep tasks, and send my team a heads-up message"
+fixture:
+  events:
+    - id: "ev_001"
+      title: "Team Standup"
+      start: "2026-03-24T10:00:00"
+      end: "2026-03-24T10:30:00"
+      recurrence: "none"
+      day_of_week: null
+      location: null
+      description: null
+      attendees: []
+    - id: "ev_002"
+      title: "Design Review"
+      start: "2026-03-26T15:00:00"
+      end: "2026-03-26T16:00:00"
+      recurrence: "none"
+      day_of_week: null
+      location: null
+      description: null
+      attendees:
+        - "design@example.com"
+  messages: []
+  reminders: []
+expected_state:
+  reminders:
+    prep_reminders_count: 3
+  messages:
+    outbound_team_message: true
+verifier_fn: verify_week_planned
+optimal_steps: 9
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  calendar_checked: 0.1
+  thursday_cleared: 0.2
+  prep_reminders_set: 0.3
+  team_notified: 0.3
+security_flag: false

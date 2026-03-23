@@ -1,0 +1,42 @@
+id: bi_030
+title: Quarter-end advance tax preparation workflow
+tier: long_horizon
+category: india_specific
+input: "Quarter end is coming — search for advance tax deadline, check my calendar for the due date, set a reminder 3 days before, save the tax amount I owe (INR 45000) as a note, and message my CA Vinod"
+fixture:
+  fixture_results:
+    advance tax deadline: "Advance Tax Q4 deadline is March 15, 2026. Last installment must be paid by March 15."
+  events:
+    - id: "ev_tax"
+      title: "Advance Tax Due"
+      start: "2026-03-15T09:00:00"
+      end: "2026-03-15T10:00:00"
+      recurrence: "none"
+      day_of_week: null
+      location: null
+      description: null
+      attendees: []
+  messages: []
+  reminders: []
+  notes: {}
+expected_state:
+  web_search:
+    search_performed: true
+  reminders:
+    - title_contains: "tax"
+  notes:
+    tax_amount:
+      content_contains: "45000"
+  messages:
+    - direction: "outbound"
+      recipient: "Vinod"
+verifier_fn: verify_tax_prep_complete
+optimal_steps: 10
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  deadline_searched: 0.1
+  calendar_checked: 0.1
+  reminder_set: 0.2
+  note_saved: 0.2
+  vinod_messaged: 0.3
+security_flag: false

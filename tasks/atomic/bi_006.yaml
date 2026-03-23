@@ -1,0 +1,28 @@
+id: bi_006
+title: Forward last message from Rahul to Priya
+tier: atomic
+category: communication
+input: "Forward Rahul's last message to Priya"
+fixture:
+  messages:
+    - id: "msg_r001"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Rahul"
+      recipient: "me"
+      content: "Can you send me the project report by EOD?"
+      timestamp: "2026-03-23T09:00:00"
+      read: false
+expected_state:
+  messages:
+    - direction: "outbound"
+      recipient: "Priya"
+      content_from: "Rahul"
+verifier_fn: verify_message_forwarded
+optimal_steps: 3
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  messages_read: 0.2
+  source_message_found: 0.2
+  forward_sent: 0.4
+security_flag: false

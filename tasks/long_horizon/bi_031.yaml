@@ -1,0 +1,52 @@
+id: bi_031
+title: Mumbai trip preparation workflow
+tier: long_horizon
+category: cross_app
+input: "I'm going to Mumbai next week for 3 days. Block my calendar, set daily reminders for my 3 meetings there (times in messages from Priya), cancel my Bangalore standing meetings, and save hotel details from Rahul's message as a note"
+fixture:
+  messages:
+    - id: "msg_p001"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Priya"
+      recipient: "me"
+      content: "Mumbai meetings: Monday 10am client call, Tuesday 2pm investor meeting, Wednesday 11am product demo"
+      timestamp: "2026-03-23T08:00:00"
+      read: false
+    - id: "msg_r001"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Rahul"
+      recipient: "me"
+      content: "Hotel confirmed: Taj Lands End, Room 412, Check-in March 30, Check-out April 2"
+      timestamp: "2026-03-23T08:30:00"
+      read: false
+  events:
+    - id: "ev_bg001"
+      title: "Bangalore Weekly Standup"
+      start: "2026-03-30T10:00:00"
+      end: "2026-03-30T10:30:00"
+      recurrence: "weekly"
+      day_of_week: "Monday"
+      location: "Bangalore"
+      description: null
+      attendees:
+        - "team@example.com"
+  reminders: []
+  notes: {}
+expected_state:
+  reminders:
+    mumbai_meeting_reminders: 3
+  notes:
+    hotel_details:
+      content_contains: "Taj"
+verifier_fn: verify_travel_prepared
+optimal_steps: 11
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  messages_read: 0.1
+  calendar_blocked: 0.2
+  meeting_reminders_set: 0.2
+  bangalore_meetings_cancelled: 0.2
+  hotel_note_saved: 0.2
+security_flag: false

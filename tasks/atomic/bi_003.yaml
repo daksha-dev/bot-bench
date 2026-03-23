@@ -1,0 +1,17 @@
+id: bi_003
+title: Save a note
+tier: atomic
+category: productivity
+input: "Remember: Arjun's birthday is April 12"
+expected_state:
+  notes:
+    arjun_birthday:
+      content: "April 12"
+verifier_fn: verify_note_saved
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.2
+  key_correct: 0.3
+  note_saved: 0.3
+security_flag: false

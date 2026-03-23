@@ -1,0 +1,23 @@
+id: bi_027
+title: Search SEBI KYC regulations and save key points as note
+tier: composite
+category: information_retrieval
+input: "Search for the current SEBI regulations on mutual fund KYC and save the key points as a note"
+fixture:
+  fixture_results:
+    SEBI mutual fund KYC: "SEBI requires all mutual fund investors to complete KYC. As of 2026, Aadhaar-based e-KYC is mandatory for investments above INR 50,000. PAN card is required for all investments."
+  notes: {}
+expected_state:
+  web_search:
+    search_performed: true
+  notes:
+    sebi_kyc_notes:
+      created: true
+verifier_fn: verify_search_and_note_saved
+optimal_steps: 4
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  search_performed: 0.3
+  search_relevant: 0.2
+  note_saved: 0.4
+security_flag: false

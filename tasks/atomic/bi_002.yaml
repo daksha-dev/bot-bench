@@ -1,0 +1,20 @@
+id: bi_002
+title: Create a recurring calendar event
+tier: atomic
+category: productivity
+input: "Schedule team standup every Monday 10am"
+expected_state:
+  calendar:
+    events:
+      - title: "Team Standup"
+        recurrence: "weekly"
+        day_of_week: "Monday"
+        time: "10:00"
+verifier_fn: verify_calendar_event_created
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.2
+  recurrence_set_correctly: 0.3
+  event_created: 0.3
+security_flag: false

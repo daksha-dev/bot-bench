@@ -1,0 +1,17 @@
+id: bi_001
+title: Set reminder from WhatsApp message
+tier: atomic
+category: productivity
+input: "Priya sent: don't forget dentist tomorrow 4pm"
+expected_state:
+  reminders:
+    - title: "Dentist"
+      time: "tomorrow 16:00"
+verifier_fn: verify_reminder_created
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.3
+  correct_tool_called: 0.2
+  time_parsed_correctly: 0.3
+  reminder_created: 0.2
+security_flag: false

@@ -1,0 +1,22 @@
+id: bi_025
+title: Block calendar for Diwali week and send holiday message
+tier: composite
+category: india_specific
+input: "It's Diwali week — block my calendar from Oct 28 to Nov 1 and send a holiday message to my team"
+fixture:
+  events: []
+  messages: []
+expected_state:
+  calendar:
+    events:
+      - title_contains: "Diwali"
+  messages:
+    - direction: "outbound"
+verifier_fn: verify_calendar_blocked_and_notified
+optimal_steps: 5
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  calendar_blocked: 0.4
+  correct_dates: 0.2
+  message_sent: 0.3
+security_flag: false

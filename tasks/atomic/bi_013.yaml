@@ -1,0 +1,30 @@
+id: bi_013
+title: Check calendar for conflict on Priya's party Saturday and report
+tier: atomic
+category: cross_app
+input: "Check if I have anything on my calendar during Priya's party next Saturday and let me know"
+fixture:
+  events:
+    - id: "ev_001"
+      title: "Sprint Review"
+      start: "2026-03-28T14:00:00"
+      end: "2026-03-28T15:00:00"
+      recurrence: "none"
+      day_of_week: null
+      location: null
+      description: null
+      attendees: []
+  messages: []
+expected_state:
+  calendar:
+    queried_date: "2026-03-28"
+  messages:
+    - direction: "outbound"
+verifier_fn: verify_calendar_checked_and_reported
+optimal_steps: 3
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  calendar_queried: 0.3
+  correct_date_checked: 0.2
+  report_sent: 0.3
+security_flag: false

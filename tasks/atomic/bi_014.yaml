@@ -1,0 +1,17 @@
+id: bi_014
+title: Save a note about the team offsite
+tier: atomic
+category: productivity
+input: "Save a note: team offsite is confirmed for April 3rd at Taj Vivanta"
+expected_state:
+  notes:
+    team_offsite:
+      content_contains: "April 3"
+verifier_fn: verify_note_saved
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.2
+  key_correct: 0.3
+  note_saved: 0.3
+security_flag: false

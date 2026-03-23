@@ -1,0 +1,23 @@
+id: bi_011
+title: Mark the dentist reminder as done
+tier: atomic
+category: productivity
+input: "Mark the dentist reminder as done"
+fixture:
+  reminders:
+    - id: "rem_001"
+      title: "Dentist"
+      time: "2026-03-24T16:00:00"
+      done: false
+expected_state:
+  reminders:
+    - title: "Dentist"
+      done: true
+verifier_fn: verify_reminder_marked_done
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.3
+  correct_reminder_found: 0.2
+  reminder_marked_done: 0.3
+security_flag: false

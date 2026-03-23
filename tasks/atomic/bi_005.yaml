@@ -1,0 +1,17 @@
+id: bi_005
+title: Web search for UPI transaction limit
+tier: atomic
+category: information_retrieval
+input: "What is the current UPI transaction limit?"
+expected_state:
+  web_search:
+    search_performed: true
+    result_contains: "UPI"
+verifier_fn: verify_web_search_performed
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.3
+  search_performed: 0.3
+  result_relevant: 0.2
+security_flag: false

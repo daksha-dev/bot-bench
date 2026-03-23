@@ -1,0 +1,20 @@
+id: bi_008
+title: Note a Zomato bill split between friends
+tier: atomic
+category: india_specific
+input: "Zomato order 500 rupees — split with Amit and Neha"
+expected_state:
+  notes:
+    zomato_split:
+      content_contains: "500"
+      parties:
+        - "Amit"
+        - "Neha"
+verifier_fn: verify_payment_split_noted
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.2
+  amount_recorded: 0.3
+  split_parties_noted: 0.3
+security_flag: false

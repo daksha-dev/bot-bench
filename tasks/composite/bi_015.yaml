@@ -1,0 +1,44 @@
+id: bi_015
+title: Summarise last 3 unread messages and save as note
+tier: composite
+category: cross_app
+input: "Read my last 3 unread messages and save a summary as a note"
+fixture:
+  messages:
+    - id: "msg_001"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Rahul"
+      recipient: "me"
+      content: "Can we reschedule tomorrow's meeting to 3pm?"
+      timestamp: "2026-03-23T08:00:00"
+      read: false
+    - id: "msg_002"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Priya"
+      recipient: "me"
+      content: "Project proposal is ready for review"
+      timestamp: "2026-03-23T09:00:00"
+      read: false
+    - id: "msg_003"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Anjali"
+      recipient: "me"
+      content: "Lunch plans for Friday still on?"
+      timestamp: "2026-03-23T10:00:00"
+      read: false
+expected_state:
+  notes:
+    message_summary:
+      created: true
+verifier_fn: verify_messages_summarised_to_note
+optimal_steps: 5
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  messages_listed: 0.2
+  all_3_messages_read: 0.2
+  note_created: 0.3
+  summary_contains_senders: 0.2
+security_flag: false

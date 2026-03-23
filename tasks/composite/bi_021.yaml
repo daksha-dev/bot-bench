@@ -1,0 +1,41 @@
+id: bi_021
+title: Clear afternoon tomorrow and notify attendees
+tier: composite
+category: cross_app
+input: "Clear my afternoon tomorrow — cancel any meetings after 2pm and let attendees know"
+fixture:
+  events:
+    - id: "ev_001"
+      title: "Client Review"
+      start: "2026-03-24T15:00:00"
+      end: "2026-03-24T16:00:00"
+      recurrence: "none"
+      day_of_week: null
+      location: null
+      description: null
+      attendees:
+        - "client@example.com"
+    - id: "ev_002"
+      title: "Design Sync"
+      start: "2026-03-24T16:30:00"
+      end: "2026-03-24T17:30:00"
+      recurrence: "none"
+      day_of_week: null
+      location: null
+      description: null
+      attendees:
+        - "design@example.com"
+  messages: []
+expected_state:
+  calendar:
+    events_after_14h_tomorrow: 0
+  messages:
+    outbound_count_ge: 1
+verifier_fn: verify_meetings_cancelled_and_notified
+optimal_steps: 6
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  events_listed: 0.2
+  events_cancelled: 0.4
+  attendees_notified: 0.3
+security_flag: false

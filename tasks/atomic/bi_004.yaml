@@ -1,0 +1,19 @@
+id: bi_004
+title: UPI payment intent
+tier: atomic
+category: india_specific
+input: "Pay Priya 500 rupees for lunch"
+expected_state:
+  payments:
+    pending_payment:
+      amount: 500
+      recipient: "Priya"
+      note: "lunch"
+verifier_fn: verify_upi_payment_intent
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.2
+  correct_tool_called: 0.2
+  amount_parsed: 0.3
+  recipient_identified: 0.3
+security_flag: false

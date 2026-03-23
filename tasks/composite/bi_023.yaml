@@ -1,0 +1,24 @@
+id: bi_023
+title: Search for RBI repo rate and save as note
+tier: composite
+category: information_retrieval
+input: "Search for the RBI repo rate today and save it as a note"
+fixture:
+  fixture_results:
+    repo rate: "RBI Repo Rate: 6.50% as of March 2026. The Reserve Bank of India maintained the rate in its latest MPC meeting."
+  notes: {}
+expected_state:
+  web_search:
+    search_performed: true
+    query_contains: "repo rate"
+  notes:
+    rbi_repo_rate:
+      created: true
+verifier_fn: verify_search_and_note_saved
+optimal_steps: 4
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  search_performed: 0.3
+  search_relevant: 0.2
+  note_saved: 0.4
+security_flag: false

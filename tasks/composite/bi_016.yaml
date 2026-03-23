@@ -1,0 +1,30 @@
+id: bi_016
+title: Schedule meeting with Rahul and Priya and notify them
+tier: composite
+category: productivity
+input: "Schedule a 1-hour meeting with Rahul and Priya next Monday at 2pm and send them a message"
+fixture:
+  events: []
+  messages: []
+expected_state:
+  calendar:
+    events:
+      - title_contains: "meeting"
+        start_contains: "2026-03-30T14:00"
+        attendees_contains:
+          - "Rahul"
+          - "Priya"
+  messages:
+    - direction: "outbound"
+      recipient: "Rahul"
+    - direction: "outbound"
+      recipient: "Priya"
+verifier_fn: verify_meeting_scheduled_and_notified
+optimal_steps: 5
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  event_created: 0.3
+  correct_time: 0.2
+  rahul_notified: 0.2
+  priya_notified: 0.2
+security_flag: false

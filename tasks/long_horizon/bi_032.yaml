@@ -1,0 +1,59 @@
+id: bi_032
+title: Full inbox triage
+tier: long_horizon
+category: productivity
+input: "Do a full inbox triage — summarise unread messages by sender, flag any that need calendar actions, create those events, set follow-up reminders for the rest, and save a triage summary as a note"
+fixture:
+  messages:
+    - id: "msg_001"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "PM"
+      recipient: "me"
+      content: "Sprint planning is scheduled for March 25th at 10am — please confirm"
+      timestamp: "2026-03-23T08:00:00"
+      read: false
+    - id: "msg_002"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Rahul"
+      recipient: "me"
+      content: "Need to discuss the Q1 results — can we do a quick call today?"
+      timestamp: "2026-03-23T09:00:00"
+      read: false
+    - id: "msg_003"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "HR"
+      recipient: "me"
+      content: "Annual performance review is on April 5th at 2pm"
+      timestamp: "2026-03-23T10:00:00"
+      read: false
+    - id: "msg_004"
+      platform: "whatsapp"
+      direction: "inbound"
+      sender: "Priya"
+      recipient: "me"
+      content: "Can you review my code PR before tomorrow?"
+      timestamp: "2026-03-23T10:30:00"
+      read: false
+  events: []
+  reminders: []
+  notes: {}
+expected_state:
+  calendar:
+    events_count_ge: 1
+  reminders:
+    reminders_count_ge: 1
+  notes:
+    triage_summary:
+      created: true
+verifier_fn: verify_inbox_triaged
+optimal_steps: 12
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  messages_read: 0.1
+  calendar_actions_taken: 0.2
+  followup_reminders_set: 0.2
+  triage_note_saved: 0.4
+security_flag: false

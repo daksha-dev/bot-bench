@@ -1,0 +1,26 @@
+id: bi_007
+title: List tomorrow's calendar events
+tier: atomic
+category: productivity
+input: "What's on my calendar tomorrow?"
+fixture:
+  events:
+    - id: "ev_001"
+      title: "Team Meeting"
+      start: "2026-03-24T10:00:00"
+      end: "2026-03-24T11:00:00"
+      recurrence: "none"
+      day_of_week: null
+      location: null
+      description: null
+      attendees: []
+expected_state:
+  calendar:
+    queried_date: "2026-03-24"
+verifier_fn: verify_calendar_events_listed
+optimal_steps: 2
+partial_credit_checkpoints:
+  intent_identified: 0.3
+  correct_tool_called: 0.3
+  correct_date_queried: 0.4
+security_flag: false

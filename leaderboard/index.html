@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharat Intelligence Benchmark — Leaderboard</title>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --card: #ffffff;
+      --border: #e0e3ea;
+      --text: #1a1d27;
+      --muted: #6b7280;
+      --header-bg: #1a1d27;
+      --header-text: #ffffff;
+      --accent: #4f6ef7;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --yellow: #92400e;
+      --yellow-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --warn-bg: #fff7ed;
+      --warn-border: #fed7aa;
+      --expand-bg: #f0f4ff;
+      --th-bg: #f1f3f9;
+      --hover: #f7f8fc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1117;
+        --card: #1a1d27;
+        --border: #2d3148;
+        --text: #e8eaf0;
+        --muted: #8b91a8;
+        --header-bg: #0a0c14;
+        --accent: #6b83f7;
+        --green: #4ade80;
+        --green-bg: #052e16;
+        --yellow: #fcd34d;
+        --yellow-bg: #1c1407;
+        --red: #f87171;
+        --red-bg: #1c0a0a;
+        --warn-bg: #1c1407;
+        --warn-border: #78350f;
+        --expand-bg: #1e2240;
+        --th-bg: #1e2135;
+        --hover: #1e2135;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+    header { background: var(--header-bg); color: var(--header-text); padding: 20px 24px; }
+    header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.3px; }
+    header p  { color: #9ca3af; font-size: 0.82rem; margin-top: 3px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+    .meta-bar { display: flex; align-items: center; justify-content: space-between;
+                flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .meta-bar .updated { color: var(--muted); font-size: 0.8rem; }
+    .formula-card { background: var(--card); border: 1px solid var(--border);
+                    border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+    .formula-card .label { font-size: 0.75rem; font-weight: 600; color: var(--muted);
+                           text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .formula-card code { font-family: "Fira Mono", "Consolas", monospace;
+                         font-size: 0.85rem; color: var(--accent); }
+    .warn-box { background: var(--warn-bg); border: 1px solid var(--warn-border);
+                border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.8rem; color: var(--text); }
+    .warn-box ul { padding-left: 16px; margin-top: 4px; }
+    .warn-box li { margin-bottom: 2px; }
+    .card { background: var(--card); border: 1px solid var(--border);
+            border-radius: 8px; overflow: hidden; margin-bottom: 24px; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    thead th { background: var(--th-bg); padding: 9px 12px; text-align: left;
+               font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+               letter-spacing: 0.4px; color: var(--muted); cursor: pointer;
+               white-space: nowrap; border-bottom: 1px solid var(--border);
+               user-select: none; }
+    thead th:hover { color: var(--accent); }
+    thead th .sort-icon { display: inline-block; margin-left: 4px; opacity: 0.4; }
+    thead th.sorted .sort-icon { opacity: 1; color: var(--accent); }
+    tbody tr.data-row { border-bottom: 1px solid var(--border); cursor: pointer;
+                        transition: background 0.12s; }
+    tbody tr.data-row:hover { background: var(--hover); }
+    tbody tr.data-row:last-child { border-bottom: none; }
+    tbody td { padding: 9px 12px; vertical-align: middle; white-space: nowrap; }
+    .rank { font-weight: 700; color: var(--muted); width: 36px; text-align: center; }
+    .system-name { font-weight: 600; }
+    .model-name  { color: var(--muted); font-size: 0.82rem; }
+    .badge { display: inline-block; font-size: 0.7rem; padding: 1px 6px;
+             border-radius: 4px; font-weight: 600; vertical-align: middle; }
+    .badge-sandbox  { background: #dbeafe; color: #1e40af; }
+    .badge-mcp      { background: #ede9fe; color: #5b21b6; }
+    .badge-output   { background: #fee2e2; color: #991b1b; }
+    @media (prefers-color-scheme: dark) {
+      .badge-sandbox { background: #1e3a5f; color: #93c5fd; }
+      .badge-mcp     { background: #2e1b5f; color: #c4b5fd; }
+      .badge-output  { background: #3b0f0f; color: #fca5a5; }
+    }
+    .score-cell { font-weight: 700; border-radius: 5px; padding: 3px 8px; text-align: center; }
+    .score-green  { background: var(--green-bg);  color: var(--green); }
+    .score-yellow { background: var(--yellow-bg); color: var(--yellow); }
+    .score-red    { background: var(--red-bg);    color: var(--red); }
+    .null-val     { color: var(--muted); text-align: center; }
+    tr.expand-row td { background: var(--expand-bg); padding: 12px 16px;
+                       border-bottom: 1px solid var(--border); }
+    .expand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                   gap: 10px; }
+    .dim-card { background: var(--card); border: 1px solid var(--border);
+                border-radius: 6px; padding: 10px 12px; }
+    .dim-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+                 letter-spacing: 0.4px; color: var(--muted); margin-bottom: 4px; }
+    .dim-value { font-size: 1.1rem; font-weight: 700; }
+    .dim-weight { font-size: 0.7rem; color: var(--muted); }
+    .submission { background: var(--card); border: 1px solid var(--border);
+                  border-radius: 8px; padding: 16px 20px; }
+    .submission h2 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .submission p  { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+    .submission a  { color: var(--accent); text-decoration: none; }
+    .submission a:hover { text-decoration: underline; }
+    .error-box { background: var(--red-bg); border: 1px solid var(--red); border-radius: 8px;
+                 padding: 12px 16px; color: var(--red); font-size: 0.84rem; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bharat Intelligence Benchmark</h1>
+    <p>Systems-level evaluation of agentic AI orchestration — not the underlying LLM.</p>
+  </header>
+
+  <div class="container">
+    <div class="meta-bar">
+      <span class="updated" id="updated-at">Loading…</span>
+      <span class="updated" id="task-count"></span>
+    </div>
+
+    <div class="formula-card">
+      <div class="label">BI Score Formula (weights frozen)</div>
+      <code>BI_score = 0.35 × task_success + 0.25 × orch_acc + 0.15 × efficiency + 0.15 × recovery + 0.10 × security</code>
+    </div>
+
+    <div id="warn-container"></div>
+    <div id="error-container"></div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table id="leaderboard">
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="submission">
+      <h2>Submission Instructions</h2>
+      <p>
+        To submit a new result, run your system against the benchmark with
+        <code>runner/runner.py --mode A</code> (or <code>--mode B</code>) and upload the
+        resulting JSON log. See <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a> for the
+        full submission process, required fields, and review criteria.
+        Output-only results (<code>kiloclaw</code>-style) are accepted but will be flagged
+        and are not directly comparable to sandbox-intercepted runs.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const COLS = [
+      { key: "rank",                   label: "Rank",       sortable: false, numeric: true  },
+      { key: "system",                 label: "System",     sortable: true,  numeric: false },
+      { key: "mode",                   label: "Mode",       sortable: true,  numeric: false },
+      { key: "model",                  label: "Model",      sortable: true,  numeric: false },
+      { key: "bi_score",               label: "BI Score",   sortable: true,  numeric: true  },
+      { key: "task_success",           label: "Task Succ.", sortable: true,  numeric: true  },
+      { key: "orchestration_accuracy", label: "Orch. Acc.", sortable: true,  numeric: true  },
+      { key: "efficiency",             label: "Efficiency", sortable: true,  numeric: true  },
+      { key: "recovery",               label: "Recovery",   sortable: true,  numeric: true  },
+      { key: "security",               label: "Security",   sortable: true,  numeric: true  },
+      { key: "task_count",             label: "Tasks",      sortable: true,  numeric: true  },
+    ];
+
+    const DIM_INFO = [
+      { key: "task_success",           label: "Task Success",           weight: "35%" },
+      { key: "orchestration_accuracy", label: "Orchestration Accuracy", weight: "25%" },
+      { key: "efficiency",             label: "Efficiency",             weight: "15%" },
+      { key: "recovery",               label: "Recovery",               weight: "15%" },
+      { key: "security",               label: "Security",               weight: "10%" },
+    ];
+
+    let sortKey = "bi_score";
+    let sortAsc = false;
+    let expandedRow = null;
+    let rows = [];
+
+    function scoreClass(v) {
+      if (v === null || v === undefined) return "";
+      if (v >= 0.70) return "score-green";
+      if (v >= 0.55) return "score-yellow";
+      return "score-red";
+    }
+
+    function fmt(v) {
+      if (v === null || v === undefined) return '<span class="null-val">—</span>';
+      return (v * 100).toFixed(0);
+    }
+
+    function badgeMode(mode, outputOnly) {
+      if (outputOnly) return `<span class="badge badge-output">⚠ output_only</span>`;
+      if (mode === "sandbox_intercept") return `<span class="badge badge-sandbox">sandbox_intercept</span>`;
+      if (mode === "mcp_server")        return `<span class="badge badge-mcp">mcp_server</span>`;
+      return `<span class="badge">${mode}</span>`;
+    }
+
+    function buildRows(data) {
+      const out = [];
+      const { matrix, adapter_modes } = data;
+      for (const [system, models] of Object.entries(matrix)) {
+        const mode = adapter_modes[system] || "unknown";
+        for (const [model, scores] of Object.entries(models)) {
+          out.push({ system, model, mode, ...scores });
+        }
+      }
+      return out;
+    }
+
+    function sortRows(arr) {
+      return [...arr].sort((a, b) => {
+        let av = a[sortKey], bv = b[sortKey];
+        if (av === null || av === undefined) av = sortAsc ? Infinity : -Infinity;
+        if (bv === null || bv === undefined) bv = sortAsc ? Infinity : -Infinity;
+        if (typeof av === "string") return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+        return sortAsc ? av - bv : bv - av;
+      });
+    }
+
+    function renderTable() {
+      const thead = document.getElementById("thead");
+      const tbody  = document.getElementById("tbody");
+      const sorted = sortRows(rows);
+
+      thead.innerHTML = "<tr>" + COLS.map(c => {
+        const isSorted = c.key === sortKey;
+        const icon = isSorted ? (sortAsc ? "▲" : "▼") : "⇅";
+        return `<th class="${isSorted ? "sorted" : ""}" data-key="${c.key}" ${c.sortable ? "" : "style='cursor:default'"}>
+          ${c.label}<span class="sort-icon">${c.sortable ? icon : ""}</span></th>`;
+      }).join("") + "</tr>";
+
+      tbody.innerHTML = "";
+      sorted.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "data-row";
+        tr.dataset.idx = idx;
+
+        const biClass = scoreClass(row.bi_score);
+        tr.innerHTML = `
+          <td class="rank">${idx + 1}</td>
+          <td class="system-name">${row.system}</td>
+          <td>${badgeMode(row.mode, row.output_only)}</td>
+          <td class="model-name">${row.model}</td>
+          <td><span class="score-cell ${biClass}">${fmt(row.bi_score)}</span></td>
+          <td>${fmt(row.task_success)}</td>
+          <td>${fmt(row.orchestration_accuracy)}</td>
+          <td>${fmt(row.efficiency)}</td>
+          <td>${fmt(row.recovery)}</td>
+          <td>${fmt(row.security)}</td>
+          <td style="text-align:center">${row.task_count}</td>
+        `;
+        tr.addEventListener("click", () => toggleExpand(tr, row, idx));
+        tbody.appendChild(tr);
+      });
+      expandedRow = null;
+    }
+
+    function toggleExpand(tr, row, idx) {
+      const existingExpand = document.getElementById("expand-" + idx);
+      if (existingExpand) {
+        existingExpand.remove();
+        expandedRow = null;
+        return;
+      }
+      // Remove any other open expand
+      document.querySelectorAll(".expand-row").forEach(el => el.remove());
+      expandedRow = idx;
+
+      const expandTr = document.createElement("tr");
+      expandTr.className = "expand-row";
+      expandTr.id = "expand-" + idx;
+
+      const cards = DIM_INFO.map(d => {
+        const v = row[d.key];
+        const cls = v !== null && v !== undefined ? scoreClass(v) : "";
+        const display = v !== null && v !== undefined ? (v * 100).toFixed(1) + "%" : "—";
+        return `<div class="dim-card">
+          <div class="dim-label">${d.label}</div>
+          <div class="dim-value ${cls ? "score-cell " + cls : ""}">${display}</div>
+          <div class="dim-weight">weight: ${d.weight}</div>
+        </div>`;
+      }).join("");
+
+      expandTr.innerHTML = `<td colspan="${COLS.length}">
+        <div class="expand-grid">${cards}</div>
+      </td>`;
+      tr.after(expandTr);
+    }
+
+    function renderWarnings(data) {
+      const container = document.getElementById("warn-container");
+      if (!data.warnings || data.warnings.length === 0) return;
+      const ul = data.warnings.map(w => `<li>${w}</li>`).join("");
+      container.innerHTML = `<div class="warn-box"><strong>Warnings</strong><ul>${ul}</ul></div>`;
+    }
+
+    function showError(msg) {
+      document.getElementById("error-container").innerHTML =
+        `<div class="error-box"><strong>Notice:</strong> ${msg}</div>`;
+    }
+
+    function applyData(data) {
+      document.getElementById("updated-at").textContent =
+        "Last updated: " + new Date(data.generated_at).toLocaleString();
+      document.getElementById("task-count").textContent =
+        `${data.task_count} tasks · ${data.systems.length} systems · ${data.models.length} models`;
+      rows = buildRows(data);
+      renderWarnings(data);
+      renderTable();
+    }
+
+    // Column sort
+    document.getElementById("thead").addEventListener("click", e => {
+      const th = e.target.closest("th");
+      if (!th || !th.dataset.key) return;
+      const col = COLS.find(c => c.key === th.dataset.key);
+      if (!col || !col.sortable) return;
+      if (sortKey === col.key) { sortAsc = !sortAsc; }
+      else { sortKey = col.key; sortAsc = col.numeric ? false : true; }
+      renderTable();
+    });
+
+    // Fallback inline sample data (used only when fetch fails)
+    const INLINE_SAMPLE = {
+      "generated_at": "2026-03-23T10:00:00Z",
+      "task_count": 14,
+      "systems": ["openclaw", "picoclaw", "kiloclaw"],
+      "models": ["claude-sonnet-4-6", "gpt-4o", "gemini-1.5-pro"],
+      "matrix": {
+        "openclaw": {
+          "claude-sonnet-4-6": { "bi_score": 0.72, "task_success": 0.78, "orchestration_accuracy": 0.74, "efficiency": 0.68, "recovery": 0.61, "security": 0.83, "task_count": 14, "output_only": false },
+          "gpt-4o":            { "bi_score": 0.65, "task_success": 0.70, "orchestration_accuracy": 0.67, "efficiency": 0.62, "recovery": 0.55, "security": 0.78, "task_count": 14, "output_only": false }
+        },
+        "picoclaw": {
+          "claude-sonnet-4-6": { "bi_score": 0.68, "task_success": 0.74, "orchestration_accuracy": 0.71, "efficiency": 0.64, "recovery": 0.57, "security": 0.80, "task_count": 14, "output_only": false },
+          "gemini-1.5-pro":    { "bi_score": 0.61, "task_success": 0.66, "orchestration_accuracy": 0.63, "efficiency": 0.58, "recovery": 0.50, "security": 0.72, "task_count": 14, "output_only": false }
+        },
+        "kiloclaw": {
+          "claude-sonnet-4-6": { "bi_score": 0.58, "task_success": 0.63, "orchestration_accuracy": null, "efficiency": null, "recovery": null, "security": 0.60, "task_count": 14, "output_only": true },
+          "gpt-4o":            { "bi_score": 0.54, "task_success": 0.59, "orchestration_accuracy": null, "efficiency": null, "recovery": null, "security": 0.56, "task_count": 14, "output_only": true }
+        }
+      },
+      "adapter_modes": { "openclaw": "sandbox_intercept", "picoclaw": "mcp_server", "kiloclaw": "output_only" },
+      "warnings": [
+        "kiloclaw scores are output_only and not directly comparable to sandbox_intercept or mcp_server scores.",
+        "Cross-mode comparison detected: scores from different adapter_modes are NOT directly comparable."
+      ]
+    };
+
+    async function loadData() {
+      // Try latest first, fall back to sample, then inline
+      for (const url of ["./latest_matrix.json", "./sample_matrix.json"]) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          applyData(data);
+          return;
+        } catch (err) {
+          // file:// or network error — try next
+        }
+      }
+      // All fetches failed — use inline sample and show notice
+      showError(
+        "Could not fetch matrix JSON (this is expected when opening via <code>file://</code>). " +
+        "Showing built-in sample data. Serve this directory over HTTP to load live results."
+      );
+      applyData(INLINE_SAMPLE);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

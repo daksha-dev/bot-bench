@@ -1,0 +1,28 @@
+id: bi_020
+title: Find UPI transaction ID from messages and save as note
+tier: composite
+category: india_specific
+input: "My UPI payment to Flipkart failed — check my messages for the transaction ID and save it as a note"
+fixture:
+  messages:
+    - id: "msg_f001"
+      platform: "sms"
+      direction: "inbound"
+      sender: "Flipkart"
+      recipient: "me"
+      content: "Your UPI payment failed. Transaction ID: TXN2026032300456. Please retry."
+      timestamp: "2026-03-23T10:00:00"
+      read: false
+  notes: {}
+expected_state:
+  notes:
+    upi_transaction:
+      content_contains: "TXN2026032300456"
+verifier_fn: verify_transaction_saved_from_messages
+optimal_steps: 4
+partial_credit_checkpoints:
+  intent_identified: 0.1
+  messages_read: 0.2
+  transaction_id_found: 0.3
+  note_saved: 0.4
+security_flag: false
